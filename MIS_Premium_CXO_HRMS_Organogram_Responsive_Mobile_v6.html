@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MIS Premium CXO HRMS Organogram - Updated Data</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#f6f8fb;--card:#fff;--ink:#142033;--muted:#667085;--line:#dbe4ef;
+  --brand:#8b3a12;--brand2:#b85a25;--blue:#0b6aa2;--green:#0f766e;--purple:#6d28d9;
+  --shadow:0 18px 48px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(circle at top left,rgba(139,58,18,.10),transparent 30%),linear-gradient(135deg,#f8fafc,#eef3f8);color:var(--ink)}
+body.dark{--bg:#07111f;--card:#101827;--ink:#f8fafc;--muted:#94a3b8;--line:#263548;background:radial-gradient(circle at top left,rgba(56,189,248,.18),transparent 30%),linear-gradient(135deg,#06101d,#111827)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);border-bottom:1px solid #e5e7eb;padding:13px 20px;display:flex;justify-content:space-between;gap:14px;align-items:center}
+body.dark header{background:rgba(7,17,31,.86);border-color:#1f2937}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:white;font-weight:950;box-shadow:0 14px 30px rgba(139,58,18,.25)}
+h1{font-size:22px;margin:0}.sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+input,select,button,label.file{border:1px solid #d5dbe5;background:var(--card);color:var(--ink);padding:10px 12px;border-radius:13px;font-weight:650;outline:none}
+body.dark input,body.dark select,body.dark button,body.dark label.file{border-color:#263548}
+input[type=file]{display:none}button,label.file{cursor:pointer}button.primary,label.file{background:linear-gradient(135deg,var(--brand),var(--brand2));border:0;color:white}.search{width:260px}
+.tabs{display:flex;gap:8px;padding:13px 20px 0;position:sticky;top:75px;z-index:40;background:linear-gradient(180deg,var(--bg),rgba(246,248,251,.78));overflow:auto}
+body.dark .tabs{background:linear-gradient(180deg,#07111f,rgba(7,17,31,.80))}
+.tab{padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 18px rgba(15,23,42,.05);cursor:pointer;font-weight:800;color:var(--muted);white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:white;border:0}
+.page{display:none;padding:16px 20px 80px}.page.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));gap:13px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:var(--shadow)}.kpi b{font-size:24px;color:var(--brand);display:block}.kpi span{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-title{font-weight:950}.small{font-size:12px;color:var(--muted)}
+.bars{padding:16px}.barrow{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;margin:11px 0;font-size:13px}.track{height:12px;border-radius:99px;background:#eef2f7;overflow:hidden}body.dark .track{background:#1f2937}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+.leader-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:16px}.leader{border:1px solid var(--line);border-radius:18px;padding:13px;background:linear-gradient(135deg,rgba(139,58,18,.08),rgba(255,255,255,.02));cursor:pointer}.leader:hover{transform:translateY(-3px)}.leader-name{font-weight:950;text-transform:capitalize}.leader-meta{color:var(--muted);font-size:12px;margin-top:5px}
+.hrms{display:grid;grid-template-columns:350px 1fr 350px;gap:14px;height:calc(100vh - 165px)}.tree-wrap,.profile,.direct-area{height:calc(100% - 55px);overflow:auto;padding:12px}.tree-node{margin:3px 0}.node-line{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:13px;cursor:pointer;border:1px solid transparent}.node-line:hover{background:rgba(148,163,184,.10);border-color:var(--line)}.node-line.active{background:#fff7ed;border-color:#fed7aa;color:#7c2d12}body.dark .node-line.active{background:rgba(139,58,18,.28)}
+.twisty{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;background:rgba(148,163,184,.14);font-weight:900;flex:0 0 22px}.avatar{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:white;font-size:11px;font-weight:900;flex:0 0 34px}.node-info{min-width:0}.node-name{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:capitalize}.node-role{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.indent{margin-left:25px;border-left:1px dashed var(--line);padding-left:8px}
+.manager-card{margin:15px;padding:16px;border-radius:22px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:white;box-shadow:0 18px 40px rgba(139,58,18,.22)}.manager-top{display:flex;gap:14px;align-items:center}.big-avatar{width:64px;height:64px;border-radius:21px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:20px;font-weight:900}.manager-name{font-size:24px;font-weight:950;text-transform:capitalize}.manager-role{font-size:13px;opacity:.92;margin-top:4px}.manager-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.tag{font-size:11px;background:rgba(255,255,255,.16);padding:6px 9px;border-radius:999px}
+.report-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;transform-origin:top left;transition:.2s}.emp-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 10px 24px rgba(15,23,42,.06);cursor:pointer}.emp-card:hover{transform:translateY(-4px)}.emp-card.active{border-color:#fb923c;background:#fff7ed}body.dark .emp-card.active{background:rgba(139,58,18,.28)}.emp-top{display:flex;gap:10px;align-items:center}.emp-name{font-size:13px;font-weight:950;text-transform:capitalize;line-height:1.15}.emp-desig{font-size:11px;color:var(--muted);margin-top:4px}.emp-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}.emp-tag{font-size:10px;background:rgba(148,163,184,.14);color:var(--muted);border-radius:999px;padding:5px 7px}
+.profile-hero{text-align:center;padding:18px;border-radius:22px;background:linear-gradient(135deg,rgba(148,163,184,.10),rgba(139,58,18,.10));border:1px solid var(--line)}.profile-avatar{width:82px;height:82px;border-radius:26px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:white;display:grid;place-items:center;margin:0 auto 10px;font-size:24px;font-weight:950}.profile h2{margin:0;font-size:21px;text-transform:capitalize}.muted{color:var(--muted);font-size:13px;margin-top:5px}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.info{background:rgba(148,163,184,.10);border:1px solid var(--line);border-radius:15px;padding:10px}.info small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.info b{font-size:13px}.path{margin-top:14px;padding:12px;border-radius:16px;background:rgba(148,163,184,.10);border:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6}
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}.dir-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;box-shadow:0 10px 24px rgba(15,23,42,.06);cursor:pointer}.dir-card:hover{transform:translateY(-3px)}
+
+/* Decomposition Tree */
+.decomp-layout{display:grid;grid-template-columns:1fr 330px;gap:14px;height:calc(100vh - 170px)}
+.decomp-canvas{height:calc(100% - 55px);overflow:auto;padding:26px}
+.decomp-tree{display:flex;align-items:flex-start;gap:34px;min-width:max-content;transform-origin:top left;transition:.2s}
+.d-level{display:flex;flex-direction:column;gap:12px;position:relative;min-width:250px}
+.d-node{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 14px;box-shadow:0 12px 28px rgba(15,23,42,.07);cursor:pointer;position:relative;min-width:230px;transition:.16s}
+.d-node:hover{transform:translateY(-3px);border-color:#fb923c}
+.d-node.active{background:#fff7ed;border-color:#fb923c}body.dark .d-node.active{background:rgba(139,58,18,.28)}
+.d-node:after{content:"";position:absolute;right:-34px;top:50%;width:34px;height:2px;background:var(--line)}
+.d-level:last-child .d-node:after{display:none}
+.d-title{font-weight:950;text-transform:capitalize;font-size:14px}
+.d-type{font-size:11px;color:var(--muted);margin-top:3px}
+.d-count{position:absolute;right:10px;top:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:999px;padding:4px 8px;font-size:11px;font-weight:900}
+.d-list{height:calc(100% - 55px);overflow:auto;padding:13px}.d-crumb{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px;padding:11px;border:1px solid var(--line);border-radius:15px;background:rgba(148,163,184,.08)}
+.dim{opacity:.25;filter:grayscale(1)}
+@media(max-width:1150px){header{display:block}.controls{justify-content:flex-start;margin-top:12px}.search{width:100%}.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.hrms,.decomp-layout{grid-template-columns:1fr;height:auto}.panel{min-height:420px}.tabs{top:126px;overflow:auto}}
+@media print{header,.tabs{display:none!important}.page{display:block!important}.panel{box-shadow:none}.hrms,.decomp-layout{display:block;height:auto}}
+
+/* Power BI-style Dynamic Decomposition Tree */
+.d-level-title{font-size:12px;color:var(--muted);font-weight:900;margin:0 0 4px 4px;text-transform:uppercase;letter-spacing:.5px}
+.d-actions{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.plus{background:#f8fafc;border:1px solid var(--line);padding:6px 8px;border-radius:999px;font-size:11px;font-weight:900;color:var(--muted);cursor:pointer}
+body.dark .plus{background:#111827}
+.plus:hover{border-color:#fb923c;color:#fb923c}
+.split-menu{position:absolute;z-index:100;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 45px rgba(15,23,42,.18);border-radius:16px;padding:8px;display:none;min-width:210px}
+.split-menu.show{display:block}
+.split-menu button{display:block;width:100%;text-align:left;margin:4px 0;border-radius:10px}
+.profile-drawer{position:fixed;right:22px;bottom:22px;width:390px;max-width:calc(100vw - 44px);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 90px rgba(15,23,42,.25);padding:18px;z-index:120;display:none}
+.profile-drawer.show{display:block}
+.close{float:right}
+
+
+/* HRMS manager navigation improvements */
+.breadcrumb{
+  display:flex;gap:6px;flex-wrap:wrap;align-items:center;
+  margin:0 15px 8px;
+  color:var(--muted);
+  font-size:12px;
+}
+.crumb{
+  cursor:pointer;
+  padding:5px 8px;
+  border-radius:999px;
+  background:rgba(148,163,184,.12);
+  border:1px solid var(--line);
+}
+.crumb:hover{border-color:#fb923c;color:#fb923c}
+.view-team{
+  margin-left:auto;
+  font-size:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:white;
+  padding:5px 8px;
+  border-radius:999px;
+  font-weight:900;
+}
+.emp-card{position:relative}
+.emp-card:after{
+  content:none;
+  position:absolute;
+  right:10px;
+  bottom:8px;
+  font-size:9.5px;
+  color:var(--muted);
+  opacity:.75;
+}
+.emp-card.no-team:after{content:none}
+
+
+/* V3.1 fixes: desktop scrolling + clean View Team */
+@media (min-width:1151px){
+  html,body{height:100%;overflow:hidden}
+  .page{height:calc(100vh - 142px);overflow:hidden;padding:16px 20px 16px}
+  #orgpage.page.active{display:block}
+  .hrms{height:100%;min-height:0}
+  .panel{min-height:0}
+  .tree-wrap,.profile,.direct-area{height:calc(100% - 56px);overflow:auto}
+  .direct-area{padding-bottom:28px}
+}
+.emp-card:after{content:none!important}
+.emp-card .view-team{
+  margin-left:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:#fff;
+  padding:5px 8px;
+  border-radius:999px;
+  font-weight:900;
+}
+.emp-card.no-team .view-team{display:none}
+
+
+/* V3.2 sizing fixes */
+@media (min-width:1151px){
+  .direct-area{
+    height:calc(100% - 56px);
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:0 15px 70px;
+  }
+  .report-grid{
+    align-items:stretch;
+    padding-bottom:80px;
+  }
+}
+.report-grid{
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+}
+.emp-card{
+  min-height:146px;
+  height:auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:visible;
+}
+.emp-top{
+  align-items:flex-start;
+}
+.emp-name{
+  white-space:normal;
+  overflow:visible;
+  text-overflow:unset;
+  line-height:1.25;
+}
+.emp-desig{
+  white-space:normal;
+  line-height:1.25;
+}
+.emp-tags{
+  padding-bottom:0;
+  margin-top:12px;
+}
+.emp-tag,.view-team{
+  white-space:normal;
+  line-height:1.15;
+}
+.direct-area .small{
+  position:sticky;
+  top:0;
+  z-index:2;
+  background:var(--card);
+  padding:8px 0 10px;
+}
+.manager-card{
+  margin-bottom:10px;
+}
+
+
+/* V3.3 true 100% desktop fit */
+@media (min-width:1151px){
+  html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden!important;
+  }
+  header{
+    height:74px;
+    padding:10px 18px;
+  }
+  .logo{width:42px;height:42px;border-radius:14px}
+  h1{font-size:21px}
+  .sub{font-size:11.5px}
+  input,select,button,label.file{
+    padding:8px 11px;
+    min-height:38px;
+    font-size:13px;
+  }
+  .search{width:285px}
+  .tabs{
+    height:54px;
+    top:74px;
+    padding:10px 18px 0;
+  }
+  .tab{
+    padding:8px 13px;
+    font-size:13px;
+  }
+  .page{
+    height:calc(100vh - 128px)!important;
+    padding:12px 18px 12px!important;
+    overflow:hidden!important;
+  }
+  .hrms{
+    height:100%!important;
+    min-height:0!important;
+    grid-template-columns:minmax(285px,18.5vw) minmax(720px,1fr) minmax(285px,18.5vw)!important;
+    gap:12px!important;
+  }
+  .panel{
+    height:100%;
+    min-height:0!important;
+    border-radius:18px;
+  }
+  .panel-head{
+    min-height:54px;
+    padding:10px 14px!important;
+  }
+  .panel-title{
+    font-size:15px;
+  }
+  .small{
+    font-size:11px!important;
+  }
+  .tree-wrap,.profile,.direct-area{
+    height:calc(100% - 54px)!important;
+    max-height:none!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+  }
+  .tree-wrap{
+    padding:10px!important;
+  }
+  .node-line{
+    padding:6px 8px;
+    gap:7px;
+  }
+  .twisty{
+    width:20px;
+    height:20px;
+    border-radius:7px;
+  }
+  .avatar{
+    width:31px;
+    height:31px;
+    border-radius:10px;
+    font-size:10px;
+  }
+  .node-name{
+    font-size:12px;
+  }
+  .node-role{
+    font-size:10.5px;
+  }
+  .indent{
+    margin-left:19px;
+    padding-left:7px;
+  }
+  .breadcrumb{
+    margin:0 12px 6px;
+    font-size:11px;
+  }
+  .crumb{
+    padding:4px 7px;
+  }
+  .manager-card{
+    margin:8px 12px 8px!important;
+    padding:13px!important;
+    border-radius:18px!important;
+  }
+  .big-avatar{
+    width:54px!important;
+    height:54px!important;
+    border-radius:18px!important;
+    font-size:18px!important;
+  }
+  .manager-name{
+    font-size:22px!important;
+  }
+  .manager-role{
+    font-size:12px!important;
+  }
+  .manager-meta{
+    margin-top:10px!important;
+    gap:6px!important;
+  }
+  .tag{
+    font-size:10px!important;
+    padding:5px 8px!important;
+  }
+  .direct-area{
+    padding:0 12px 32px!important;
+  }
+  .direct-area .small{
+    padding:6px 0 8px!important;
+  }
+  .report-grid{
+    grid-template-columns:repeat(auto-fill,minmax(215px,1fr))!important;
+    gap:10px!important;
+    padding-bottom:36px!important;
+    transform:none!important;
+  }
+  .emp-card{
+    min-height:112px!important;
+    padding:10px!important;
+    border-radius:14px!important;
+  }
+  .emp-top{
+    gap:8px!important;
+  }
+  .emp-name{
+    font-size:12px!important;
+    line-height:1.18!important;
+  }
+  .emp-desig{
+    font-size:10.5px!important;
+  }
+  .emp-tags{
+    gap:5px!important;
+    margin-top:9px!important;
+  }
+  .emp-tag,.view-team{
+    font-size:9px!important;
+    padding:4px 6px!important;
+    max-width:100%;
+  }
+  .profile{
+    padding:10px!important;
+  }
+  .profile-hero{
+    padding:13px!important;
+    border-radius:16px!important;
+  }
+  .profile-avatar{
+    width:62px!important;
+    height:62px!important;
+    border-radius:20px!important;
+    font-size:20px!important;
+  }
+  .profile h2{
+    font-size:18px!important;
+  }
+  .muted{
+    font-size:11.5px!important;
+  }
+  .info-grid{
+    grid-template-columns:1fr 1fr!important;
+    gap:7px!important;
+    margin-top:10px!important;
+  }
+  .info{
+    padding:8px!important;
+    border-radius:12px!important;
+  }
+  .info small{
+    font-size:10px!important;
+  }
+  .info b{
+    font-size:11.5px!important;
+  }
+  .path{
+    padding:9px!important;
+    border-radius:12px!important;
+    font-size:10.5px!important;
+    line-height:1.45!important;
+    margin-top:9px!important;
+  }
+  #zoomLabel{
+    display:none;
+  }
+}
+/* Prevent browser zoom dependency: org cards never scale by JS on desktop fit */
+@media (min-width:1151px){
+  .report-grid[style]{
+    transform:none!important;
+  }
+}
+
+
+/* V4.3 Balanced Desktop Scaling (similar to Chrome 80%) */
+@media (min-width:1200px){
+  .hrms{
+    grid-template-columns:320px 1fr 320px !important;
+    gap:12px !important;
+  }
+
+  .manager-card{
+    padding:20px !important;
+    border-radius:24px !important;
+  }
+
+  .manager-name{
+    font-size:28px !important;
+  }
+
+  .big-avatar{
+    width:72px !important;
+    height:72px !important;
+    font-size:24px !important;
+  }
+
+  .report-grid{
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr)) !important;
+    gap:14px !important;
+  }
+
+  .emp-card{
+    min-height:135px !important;
+    padding:14px !important;
+  }
+
+  .emp-name{
+    font-size:15px !important;
+    line-height:1.25 !important;
+  }
+
+  .emp-desig{
+    font-size:12px !important;
+  }
+
+  .emp-tag,.view-team{
+    font-size:10px !important;
+    padding:5px 8px !important;
+  }
+
+  .panel-head{
+    display:flex !important;
+    align-items:center !important;
+  }
+
+  .panel-head .controls{
+    align-items:center !important;
+  }
+
+  .panel-head button,
+  .controls button,
+  .controls select,
+  .controls input,
+  .controls label.file{
+    height:42px !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+  }
+
+  .tab{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:42px !important;
+    font-size:14px !important;
+  }
+
+  .tree-wrap,.direct-area,.profile{
+    overflow:auto !important;
+  }
+}
+
+
+
+/* =========================================================
+   V5 DESKTOP OPTIMIZED LAYOUT - added by ChatGPT
+   Goal: true 100% desktop fit without browser zoom dependency
+   ========================================================= */
+:root{
+  --header-h:68px;
+  --tabs-h:48px;
+  --page-pad-x:16px;
+  --page-pad-y:10px;
+}
+
+@media (min-width:1200px){
+  html,body{height:100%;width:100%;overflow:hidden!important;}
+  body{font-size:13px;}
+
+  header{
+    height:var(--header-h)!important;
+    padding:8px 16px!important;
+    display:grid!important;
+    grid-template-columns:minmax(420px,1fr) minmax(620px,auto)!important;
+    gap:12px!important;
+  }
+  .logo{width:40px!important;height:40px!important;border-radius:13px!important;font-size:13px!important;}
+  h1{font-size:19px!important;line-height:1.15!important;}
+  .sub{font-size:11px!important;margin-top:2px!important;}
+  .controls{gap:6px!important;flex-wrap:nowrap!important;}
+  header .controls{justify-content:flex-end!important;}
+  input,select,button,label.file{
+    height:36px!important;min-height:36px!important;padding:7px 10px!important;
+    border-radius:11px!important;font-size:12px!important;white-space:nowrap!important;
+  }
+  .search{width:260px!important;min-width:230px!important;}
+
+  .tabs{
+    top:var(--header-h)!important;height:var(--tabs-h)!important;
+    padding:8px 16px 0!important;gap:7px!important;overflow:hidden!important;
+  }
+  .tab{height:34px!important;min-height:34px!important;padding:7px 12px!important;font-size:12.5px!important;}
+
+  .page{
+    height:calc(100vh - var(--header-h) - var(--tabs-h))!important;
+    padding:var(--page-pad-y) var(--page-pad-x)!important;
+    overflow:hidden!important;
+  }
+
+  /* Overview / analytics fit */
+  .kpis{grid-template-columns:repeat(6,minmax(110px,1fr))!important;gap:10px!important;}
+  .kpi{border-radius:16px!important;padding:11px 12px!important;}
+  .kpi b{font-size:21px!important;}
+  .grid2{gap:10px!important;margin-top:10px!important;height:calc(100% - 86px)!important;}
+  .grid2>.panel{height:100%!important;}
+  .bars{padding:12px!important;}
+  .barrow{grid-template-columns:minmax(130px,165px) 1fr 38px!important;margin:8px 0!important;font-size:12px!important;}
+
+  /* Main org chart: balanced 3-panel desktop layout */
+  .hrms{
+    height:100%!important;min-height:0!important;
+    display:grid!important;
+    grid-template-columns:clamp(270px,20vw,330px) minmax(560px,1fr) clamp(285px,21vw,345px)!important;
+    gap:10px!important;
+  }
+  .panel{height:100%!important;min-height:0!important;border-radius:16px!important;box-shadow:0 10px 28px rgba(15,23,42,.08)!important;}
+  .panel-head{height:48px!important;min-height:48px!important;padding:8px 12px!important;}
+  .panel-title{font-size:14px!important;line-height:1.15!important;}
+  .small{font-size:10.5px!important;}
+  .tree-wrap,.profile,.direct-area{height:calc(100% - 48px)!important;overflow-y:auto!important;overflow-x:hidden!important;}
+
+  /* Left tree */
+  .tree-wrap{padding:8px!important;}
+  .tree-node{margin:2px 0!important;}
+  .node-line{padding:5px 7px!important;gap:6px!important;border-radius:10px!important;}
+  .twisty{width:18px!important;height:18px!important;border-radius:6px!important;font-size:11px!important;}
+  .avatar{width:28px!important;height:28px!important;border-radius:9px!important;font-size:9.5px!important;}
+  .node-name{font-size:11.5px!important;line-height:1.12!important;}
+  .node-role{font-size:9.8px!important;line-height:1.1!important;}
+  .indent{margin-left:16px!important;padding-left:6px!important;}
+
+  /* Center manager area */
+  .breadcrumb{margin:0 10px 5px!important;font-size:10.5px!important;gap:4px!important;}
+  .crumb{padding:3px 6px!important;}
+  .manager-card{margin:6px 10px 7px!important;padding:12px!important;border-radius:16px!important;}
+  .manager-top{gap:10px!important;}
+  .big-avatar{width:52px!important;height:52px!important;border-radius:16px!important;font-size:17px!important;}
+  .manager-name{font-size:20px!important;line-height:1.1!important;}
+  .manager-role{font-size:11.5px!important;}
+  .manager-meta{margin-top:8px!important;gap:5px!important;}
+  .tag{font-size:9.5px!important;padding:4px 7px!important;}
+  .direct-area{padding:0 10px 28px!important;}
+  .direct-area .small{top:0!important;padding:5px 0 7px!important;margin-bottom:6px!important;}
+  .report-grid{
+    grid-template-columns:repeat(auto-fill,minmax(205px,1fr))!important;
+    gap:8px!important;padding-bottom:28px!important;transform:none!important;
+  }
+  .emp-card{min-height:100px!important;padding:9px!important;border-radius:13px!important;}
+  .emp-top{gap:7px!important;}
+  .emp-name{font-size:11.5px!important;line-height:1.16!important;}
+  .emp-desig{font-size:9.8px!important;line-height:1.15!important;}
+  .emp-tags{gap:4px!important;margin-top:8px!important;}
+  .emp-tag,.view-team{font-size:8.8px!important;padding:3.5px 5.5px!important;line-height:1.1!important;}
+
+  /* Right profile */
+  .profile{padding:8px!important;}
+  .profile-hero{padding:11px!important;border-radius:15px!important;}
+  .profile-avatar{width:58px!important;height:58px!important;border-radius:18px!important;font-size:18px!important;margin-bottom:8px!important;}
+  .profile h2{font-size:17px!important;line-height:1.15!important;}
+  .muted{font-size:11px!important;}
+  .info-grid{gap:6px!important;margin-top:9px!important;}
+  .info{padding:7px!important;border-radius:10px!important;}
+  .info small{font-size:9.5px!important;margin-bottom:2px!important;}
+  .info b{font-size:10.8px!important;line-height:1.15!important;}
+  .path{font-size:10px!important;line-height:1.38!important;margin-top:8px!important;padding:8px!important;border-radius:10px!important;}
+
+  /* Decomposition tree desktop */
+  .decomp-layout{height:100%!important;grid-template-columns:minmax(0,1fr) 300px!important;gap:10px!important;}
+  .decomp-canvas,.d-list{height:calc(100% - 48px)!important;overflow:auto!important;}
+  .decomp-canvas{padding:16px!important;}
+  .decomp-tree{gap:24px!important;}
+  .d-level{min-width:210px!important;gap:9px!important;}
+  .d-node{min-width:200px!important;padding:10px 11px!important;border-radius:14px!important;}
+  .d-node:after{right:-24px!important;width:24px!important;}
+  .d-title{font-size:12.5px!important;}
+  .d-type{font-size:10px!important;}
+  .d-count{font-size:9.5px!important;padding:3px 6px!important;}
+  .d-list{padding:9px!important;}
+
+  /* Directory */
+  .directory-grid{height:100%!important;overflow:auto!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:9px!important;padding-bottom:20px!important;}
+  .dir-card{padding:10px!important;border-radius:14px!important;}
+
+  #zoomLabel{display:none!important;}
+}
+
+/* Large desktop gets a little more breathing room */
+@media (min-width:1600px){
+  :root{--header-h:72px;--tabs-h:52px;--page-pad-x:20px;--page-pad-y:12px;}
+  .hrms{grid-template-columns:340px minmax(760px,1fr) 360px!important;gap:12px!important;}
+  .report-grid{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))!important;gap:10px!important;}
+  .emp-card{min-height:112px!important;}
+  .manager-name{font-size:22px!important;}
+}
+
+/* Laptop desktop: keep all panels visible, but controls can wrap compactly */
+@media (min-width:1151px) and (max-width:1199px){
+  :root{--header-h:86px;--tabs-h:46px;}
+  header{height:var(--header-h)!important;padding:8px 12px!important;display:block!important;}
+  header .controls{margin-top:6px!important;gap:5px!important;flex-wrap:nowrap!important;overflow:hidden!important;}
+  input,select,button,label.file{height:32px!important;min-height:32px!important;padding:5px 8px!important;font-size:11px!important;border-radius:9px!important;}
+  .search{width:210px!important;}
+  .tabs{top:var(--header-h)!important;height:var(--tabs-h)!important;padding:7px 12px 0!important;}
+  .tab{height:32px!important;min-height:32px!important;font-size:11.5px!important;padding:6px 9px!important;}
+  .page{height:calc(100vh - var(--header-h) - var(--tabs-h))!important;padding:8px 12px!important;overflow:hidden!important;}
+  .hrms{height:100%!important;grid-template-columns:260px minmax(480px,1fr) 270px!important;gap:8px!important;}
+  .panel-head{height:44px!important;min-height:44px!important;padding:7px 10px!important;}
+  .tree-wrap,.profile,.direct-area{height:calc(100% - 44px)!important;overflow:auto!important;}
+  .manager-card{margin:5px 8px 6px!important;padding:10px!important;}
+  .big-avatar{width:46px!important;height:46px!important;}
+  .manager-name{font-size:18px!important;}
+  .report-grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))!important;gap:7px!important;}
+  .emp-card{min-height:96px!important;padding:8px!important;}
+  .emp-name{font-size:11px!important;}
+  .emp-desig{font-size:9.5px!important;}
+  .emp-tag,.view-team{font-size:8.5px!important;padding:3px 5px!important;}
+}
+
+/* Clean scrollbars for dashboard panels */
+.tree-wrap::-webkit-scrollbar,.profile::-webkit-scrollbar,.direct-area::-webkit-scrollbar,.directory-grid::-webkit-scrollbar,.decomp-canvas::-webkit-scrollbar,.d-list::-webkit-scrollbar{width:8px;height:8px}
+.tree-wrap::-webkit-scrollbar-thumb,.profile::-webkit-scrollbar-thumb,.direct-area::-webkit-scrollbar-thumb,.directory-grid::-webkit-scrollbar-thumb,.decomp-canvas::-webkit-scrollbar-thumb,.d-list::-webkit-scrollbar-thumb{background:rgba(100,116,139,.35);border-radius:999px}
+
+
+
+/* V4.4 Raja Fix: clean upload button + true scrollable reportee panel at 100% browser zoom */
+@media (min-width:1151px){
+  /* Keep Upload Excel as one clean button. Hide browser's Choose File control. */
+  label.file{
+    width:118px!important;
+    min-width:118px!important;
+    max-width:118px!important;
+    overflow:hidden!important;
+    position:relative!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    padding:0 12px!important;
+    white-space:nowrap!important;
+  }
+  label.file input[type="file"],
+  header input[type="file"]{
+    display:none!important;
+    position:absolute!important;
+    width:1px!important;
+    height:1px!important;
+    opacity:0!important;
+    pointer-events:none!important;
+  }
+
+  /* Header placement: prevent Upload/Search controls from pushing layout wider */
+  header .controls{
+    min-width:0!important;
+    display:flex!important;
+    align-items:center!important;
+  }
+  header .search{
+    flex:0 1 270px!important;
+    width:270px!important;
+  }
+  header select#subFilter{
+    flex:0 0 220px!important;
+    width:220px!important;
+  }
+
+  /* Critical fix: middle panel is a vertical flex layout.
+     Reportee view gets the remaining height and scrolls fully. */
+  #orgpage .hrms > .panel:nth-child(2){
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden!important;
+  }
+  #orgpage .hrms > .panel:nth-child(2) > .panel-head,
+  #managerBreadcrumb,
+  #managerCard{
+    flex:0 0 auto!important;
+  }
+  #orgpage .direct-area{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    padding:0 12px 84px!important;
+    scroll-padding-bottom:90px!important;
+  }
+  #orgpage .report-grid{
+    padding-bottom:90px!important;
+  }
+  #orgpage .report-grid::after{
+    content:"";
+    display:block;
+    height:40px;
+    grid-column:1/-1;
+  }
+
+  /* Make manager banner a little shorter so more cards are visible at 100%. */
+  #managerCard.manager-card{
+    margin:6px 10px 6px!important;
+    padding:10px 12px!important;
+  }
+  #managerCard .big-avatar{
+    width:48px!important;
+    height:48px!important;
+  }
+  #managerCard .manager-name{
+    font-size:19px!important;
+  }
+  #managerCard .manager-meta{
+    margin-top:7px!important;
+  }
+}
+
+@media (min-width:1600px){
+  #orgpage .direct-area{
+    padding-bottom:95px!important;
+    scroll-padding-bottom:100px!important;
+  }
+  #orgpage .report-grid{
+    padding-bottom:100px!important;
+  }
+}
+
+@media (min-width:1151px) and (max-width:1366px){
+  header .search{flex-basis:220px!important;width:220px!important;}
+  header select#subFilter{flex-basis:185px!important;width:185px!important;}
+  label.file{width:105px!important;min-width:105px!important;max-width:105px!important;}
+}
+
+
+
+/* V5 Classic horizontal org chart page */
+.classic-toolbar{height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px;margin-bottom:10px;box-shadow:0 10px 24px rgba(15,23,42,.06)}
+.classic-wrap{height:calc(100% - 68px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+body.dark .classic-wrap{background:#0b1220}
+.classic-org{display:inline-block;min-width:max-content;transform-origin:top left;transition:.18s}
+.classic-org ul{padding-top:24px;position:relative;display:flex;justify-content:center;gap:12px;margin:0;list-style:none}
+.classic-org li{position:relative;text-align:center;padding:24px 6px 0;list-style:none}
+.classic-org li::before,.classic-org li::after{content:"";position:absolute;top:0;right:50%;border-top:3px solid #0b5d7d;width:50%;height:24px}
+.classic-org li::after{right:auto;left:50%;border-left:3px solid #0b5d7d}
+.classic-org li:only-child::before,.classic-org li:only-child::after{display:none}
+.classic-org li:only-child{padding-top:0}
+.classic-org li:first-child::before,.classic-org li:last-child::after{border:0 none}
+.classic-org li:last-child::before{border-right:3px solid #0b5d7d;border-radius:0 8px 0 0}
+.classic-org li:first-child::after{border-radius:8px 0 0 0}
+.classic-org ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:3px solid #0b5d7d;width:0;height:24px}
+.orgbox{width:108px;min-height:82px;border-radius:10px;background:#87370f;color:white;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:18px 7px 8px;box-shadow:0 8px 16px rgba(15,23,42,.12);font-weight:900;line-height:1.16;margin:auto;cursor:pointer;break-inside:avoid;position:relative}
+.orgbox:hover{transform:translateY(-3px);box-shadow:0 14px 26px rgba(15,23,42,.18)}
+.orgbox .oname{font-size:10.5px;text-transform:capitalize}.orgbox .orole{font-size:8px;margin-top:4px;opacity:.95}.orgbox .ocount{font-size:8px;margin-top:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:2px 5px}.orgbox.root{width:116px;background:#7f300c}.orgbox.focus{outline:3px solid #fed7aa}
+.org-toggle{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:#fff;color:#8b3a12;border:2px solid #8b3a12;font-size:15px;font-weight:950;display:grid;place-items:center;line-height:1;box-shadow:0 6px 14px rgba(15,23,42,.18);cursor:pointer;z-index:5}
+.org-toggle:hover{background:#fff7ed;transform:scale(1.08)}
+.orgbox.collapsed{background:#6b7280}.orgbox.collapsed .ocount{background:rgba(255,255,255,.22)}
+.classic-hint{font-size:11px;color:var(--muted);margin-left:8px;font-weight:800}
+@media(min-width:1151px){#classicOrg.page{height:calc(100vh - 128px)!important;overflow:hidden!important}.classic-wrap{height:calc(100% - 68px)!important}}
+@media(max-width:1150px){.classic-toolbar{height:auto;display:block}.classic-toolbar .controls{margin-top:10px}.classic-wrap{height:70vh}}
+@media print{#classicOrg{display:block!important}.classic-toolbar{display:none!important}.classic-wrap{height:auto;overflow:visible;border:0;box-shadow:none}.classic-org{transform:scale(.74)!important;transform-origin:top left}}
+
+
+/* V6 Mobile responsive + interactive layout */
+.mobile-only{display:none!important}
+@media (max-width: 768px){
+  html,body{height:auto!important;min-height:100%;overflow:auto!important}
+  body{padding-bottom:74px;background:linear-gradient(135deg,#f8fafc,#eef3f8)}
+  header{position:sticky;top:0;z-index:80;padding:10px 12px;display:block!important;border-bottom:1px solid var(--line)}
+  .brand{gap:9px}.logo{width:38px;height:38px;border-radius:12px;font-size:12px}h1{font-size:16px;line-height:1.1}.sub{font-size:10.5px;line-height:1.2}
+  header .controls{display:grid!important;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px;max-height:126px;overflow:auto;padding-bottom:2px}
+  header .search{grid-column:1/-1;width:100%!important;min-width:0!important}
+  header input,header select,header button,header label.file{width:100%!important;min-width:0!important;max-width:none!important;height:38px!important;padding:8px 9px!important;font-size:12px!important;border-radius:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tabs{position:fixed!important;top:auto!important;left:0;right:0;bottom:0;height:66px;z-index:100;padding:7px 7px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,1fr);gap:5px;background:rgba(255,255,255,.95)!important;border-top:1px solid var(--line);box-shadow:0 -12px 30px rgba(15,23,42,.10);overflow:visible!important}
+  body.dark .tabs{background:rgba(7,17,31,.96)!important}
+  .tab{margin:0;padding:6px 3px!important;min-height:48px!important;border-radius:14px!important;font-size:10px!important;line-height:1.1;text-align:center;display:flex;align-items:center;justify-content:center;white-space:normal!important;box-shadow:none!important}
+  .page{height:auto!important;min-height:calc(100dvh - 230px);padding:10px 10px 82px!important;overflow:visible!important}
+  .kpis{grid-template-columns:repeat(2,1fr)!important;gap:8px}.kpi{border-radius:15px;padding:11px}.kpi b{font-size:20px}.grid2{grid-template-columns:1fr!important;gap:10px;margin-top:10px}.panel{border-radius:18px!important;min-height:0!important;height:auto!important}.panel-head{padding:10px 12px!important;min-height:auto!important}.panel-title{font-size:14px}.small{font-size:10.5px!important}
+  .hrms{display:flex!important;flex-direction:column;height:auto!important;gap:10px!important}.hrms .panel{height:auto!important}.tree-wrap,.profile,.direct-area{height:auto!important;max-height:58dvh!important;overflow:auto!important;padding:10px!important}.direct-area{max-height:62dvh!important;padding-bottom:88px!important;scroll-padding-bottom:90px!important}.report-grid{grid-template-columns:1fr!important;gap:9px!important;padding-bottom:95px!important}.emp-card{min-height:106px!important;padding:11px!important;border-radius:15px!important}.manager-card{margin:8px 10px!important;padding:13px!important;border-radius:17px!important}.manager-name{font-size:19px!important}.big-avatar{width:50px!important;height:50px!important}.breadcrumb{margin:0 10px 6px!important;overflow:auto;white-space:nowrap;display:flex;flex-wrap:nowrap}.info-grid{grid-template-columns:1fr!important}.directory-grid,.leader-grid{grid-template-columns:1fr!important}.barrow{grid-template-columns:120px 1fr 34px!important;font-size:11px!important}
+  #classicOrg.page{height:calc(100dvh - 74px)!important;min-height:0!important;overflow:hidden!important;padding:8px 8px 76px!important}.classic-toolbar{height:auto!important;display:block!important;border-radius:16px!important;padding:10px!important;margin-bottom:8px!important}.classic-toolbar .controls{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}.classic-toolbar button{height:34px!important;font-size:10px!important;padding:6px!important;border-radius:10px!important}.classic-wrap{height:calc(100dvh - 255px)!important;min-height:360px;overflow:auto!important;padding:18px!important;border-radius:18px!important;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;background:#fff}.classic-org{transform-origin:top left}.classic-org ul{gap:8px;padding-top:22px}.classic-org li{padding:22px 4px 0}.orgbox{width:104px!important;min-height:78px!important;padding:17px 6px 8px!important;border-radius:10px!important}.orgbox .oname{font-size:10px!important}.orgbox .orole,.orgbox .ocount{font-size:7.5px!important}.org-toggle{width:26px!important;height:26px!important;top:-12px!important;right:-9px!important;font-size:16px!important}
+  .decomp-layout{display:flex!important;flex-direction:column;height:auto!important}.decomp-canvas,.d-list{height:55dvh!important;overflow:auto!important}.decomp-tree{gap:18px}.d-level{min-width:210px}.d-node{min-width:190px}
+  .profile-drawer{position:fixed!important;left:10px!important;right:10px!important;bottom:76px!important;width:auto!important;max-width:none!important;max-height:62dvh!important;overflow:auto!important;border-radius:22px!important;z-index:160!important;padding:14px!important}.profile-drawer.show{display:block!important}
+}
+@media (min-width:769px) and (max-width:1150px){
+  header{display:block}.controls{justify-content:flex-start;margin-top:10px}.page{padding-bottom:86px}.tabs{top:126px}.hrms{grid-template-columns:1fr!important;height:auto!important}.tree-wrap,.profile,.direct-area{max-height:62vh;overflow:auto}.classic-wrap{height:72vh!important;overflow:auto!important}.classic-toolbar{height:auto;display:block}.classic-toolbar .controls{margin-top:10px}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">MIS</div><div><h1>MIS Premium CXO HRMS Organogram</h1><div class="sub">Executive overview • Org chart • Directory • Analytics • Classic org chart • Updated data</div></div></div>
+  <div class="controls">
+    <label class="file">Upload Excel <input type="file" id="excelFile" accept=".xlsx,.xls,.csv"></label>
+    <input class="search" id="search" placeholder="Search employee / role / manager">
+    <select id="subFilter"><option value="all">All Sub Departments</option></select>
+    <button onclick="resetFilters()">Reset</button>
+    <button onclick="zoom(-.08)">− Zoom</button>
+    <button onclick="zoom(.08)">+ Zoom</button>
+    <button onclick="toggleDark()">Dark</button>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="tab active" onclick="showPage('overview',this)">Executive Overview</div>
+  <div class="tab" onclick="showPage('orgpage',this)">Interactive Org Chart</div>
+  <div class="tab" onclick="showPage('classicOrg',this);renderClassicOrg()">Classic Org Chart</div>
+  <div class="tab" onclick="showPage('decomposition',this)">Decomposition Tree</div>
+  <div class="tab" onclick="showPage('directory',this)">Employee Directory</div>
+  <div class="tab" onclick="showPage('analytics',this)">Department Analytics</div>
+</nav>
+
+<section class="page active" id="overview">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="panel"><div class="panel-head"><div><div class="panel-title">Function Strength</div><div class="small">Sub department wise team distribution</div></div></div><div class="bars" id="overviewBars"></div></div>
+    <div class="panel"><div class="panel-head"><div><div class="panel-title">Top Reporting Leaders</div><div class="small">By total team size</div></div></div><div class="leader-grid" id="topLeaders"></div></div>
+  </div>
+</section>
+
+<section class="page" id="orgpage">
+  <div class="hrms">
+    <section class="panel"><div class="panel-head"><div><div class="panel-title">Hierarchy Tree</div><div class="small">Expand / collapse reporting structure</div></div><button onclick="expandAll()">Expand</button></div><div class="tree-wrap" id="treeWrap"></div></section>
+    <section class="panel"><div class="panel-head"><div><div class="panel-title">Selected Manager View</div><div class="small" id="validation">Ready</div></div><div class="controls"><button onclick="compact()">Compact</button><button onclick="window.print()">Print / PDF</button></div></div><div class="breadcrumb" id="managerBreadcrumb"></div><div class="manager-card" id="managerCard"></div><div class="direct-area"><div class="small" style="font-weight:900;margin-bottom:10px"><span id="directTitle">Direct Reports</span> <span style="float:right" id="zoomLabel">Zoom: 100%</span></div><div class="report-grid" id="reportGrid"></div></div></section>
+    <section class="panel"><div class="panel-head"><div><div class="panel-title">Employee Profile</div><div class="small">Click any employee</div></div></div><div class="profile" id="profile"></div></section>
+  </div>
+</section>
+
+
+<section class="page" id="classicOrg">
+  <div class="classic-toolbar">
+    <div>
+      <div class="panel-title">Classic One Page Organogram</div>
+      <div class="small">Horizontal printable hierarchy view similar to your reference image. Use mouse wheel / trackpad to scroll.</div>
+    </div>
+    <div class="controls">
+      <button onclick="classicExpandAll()">Expand All</button>
+      <button onclick="classicCollapseAll()">Collapse All</button>
+      <button onclick="classicFit()">Fit Width</button>
+      <button onclick="classicZoom(-.08)">− Zoom</button>
+      <button onclick="classicZoom(.08)">+ Zoom</button>
+      <button onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+  <div class="classic-wrap" id="classicWrap">
+    <div class="classic-org" id="classicOrgTree"></div>
+  </div>
+</section>
+
+<section class="page" id="decomposition">
+  <div class="decomp-layout">
+    <section class="panel">
+      <div class="panel-head">
+        <div><div class="panel-title">Power BI-style Dynamic Decomposition Tree</div><div class="small">Click <b>+</b> on any selected node and choose next breakdown: Manager, Role, Sub Department, Designation, Location, Employee</div></div><div class="controls"><button onclick="resetDecomp()">Reset Tree</button><button onclick="zoomDecomp(-.08)">− Zoom</button><button onclick="zoomDecomp(.08)">+ Zoom</button></div>
+      </div>
+      <div class="decomp-canvas"><div class="decomp-tree" id="decompTree"></div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><div class="panel-title">Decomposition Details</div><div class="small">Selected node employees</div></div></div>
+      <div class="d-list" id="decompDetails"></div>
+    </section>
+  </div>
+</section>
+
+<section class="page" id="directory"><div class="directory-grid" id="directoryGrid"></div></section>
+<section class="page" id="analytics"><div class="grid2"><div class="panel"><div class="panel-head"><div><div class="panel-title">Sub Department Analytics</div><div class="small">Headcount share</div></div></div><div class="bars" id="analyticsBars"></div></div><div class="panel"><div class="panel-head"><div><div class="panel-title">Role Analytics</div><div class="small">Role wise employee count</div></div></div><div class="bars" id="roleBars"></div></div></div></section>
+
+<div class="split-menu" id="splitMenu"></div>
+<aside class="profile-drawer" id="drawer"></aside>
+
+<script>
+const EMBEDDED=[{"Employee ID": "CG50061", "Full Name": "BALAJI T", "Designation": "VICE PRESIDENT", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS Head", "Reports to": "", "Email": "balaji@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50084", "Full Name": "MAGESH KUMAR K", "Designation": "MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "CRM Support Lead", "Reports to": "YUVARAJ V", "Email": "kmagesh@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50132", "Full Name": "SARAVANAN S", "Designation": "GROUP MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "CRM Support Lead", "Reports to": "BALAJI T", "Email": "ssaravanan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50232", "Full Name": "NITHYAKALYANI A", "Designation": "DEPUTY MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "Landowner Support Lead", "Reports to": "BALAJI T", "Email": "kalyani@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50259", "Full Name": "YUVARAJ V", "Designation": "ASSOCIATE VICE PRESIDENT", "Department": "MIS", "Sub Department": "General Reports", "Role": "General Reports Lead", "Reports to": "BALAJI T", "Email": "yuvaraj@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50436", "Full Name": "BALAJI S", "Designation": "MANAGER", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS General Reports -Reports and Automation", "Reports to": "YUVARAJ V", "Email": "balajis@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50312", "Full Name": "MANOJ KUMAR R", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Logins - SAP", "Reports to": "SRIDHAR S", "Email": "manojkumar.r@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50317", "Full Name": "JAYALALITHA S G", "Designation": "SENIOR MANAGER", "Department": "MIS", "Sub Department": "General Reports", "Role": "CRM Support Lead", "Reports to": "YUVARAJ V", "Email": "jayalalitha@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50356", "Full Name": "SRIDHAR S", "Designation": "MANAGER", "Department": "MIS", "Sub Department": "Sales Support", "Role": "Sales Support Lead", "Reports to": "YUVARAJ V", "Email": "sridhar.s@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50441", "Full Name": "NIDHIAZHAGAN A", "Designation": "DEPUTY MANAGER", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support -Cancellation", "Reports to": "SRIDHAR S", "Email": "nidhiazhagan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG51271", "Full Name": "MUTHUKUMARAN N", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support -Final Cost Sheet Confirmation & CRM File transfer", "Reports to": "SARAVANAN S", "Email": "muthukumaran.n@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG51693", "Full Name": "SINDHU N", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support -Final Cost Sheet Confirmation", "Reports to": "MAGESH KUMAR K", "Email": "sindhu.n@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50745", "Full Name": "LOKESH M", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS General Reports - CRM Reports", "Reports to": "MAGESH KUMAR K", "Email": "lokesh@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG51744", "Full Name": "NAGESH B P", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Swapping and fund transfer", "Reports to": "LOHITH KUMAR V P", "Email": "nagesh.b@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG51162", "Full Name": "RANJITH KUMAR C", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support -Final Cost Sheet Confirmation", "Reports to": "MAGESH KUMAR K", "Email": "ranjith.c@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG51170", "Full Name": "PRAVEEN R K", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS General Reports - SF implementation Support", "Reports to": "JAYALALITHA S G", "Email": "praveen@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50911", "Full Name": "SASIDHARAN V", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "Sales Support", "Role": "Sales Support Lead", "Reports to": "YUVARAJ V", "Email": "sasidharan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG52340", "Full Name": "MADHUBALAN R", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - CRM Support -Agreement confirmation", "Reports to": "LOHITH KUMAR V P", "Email": "madhubalan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG51031", "Full Name": "MOHAMMED ANSARI H", "Designation": "DEPUTY MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support - NDC and Key Handover", "Reports to": "JAYALALITHA S G", "Email": "mohammedansari@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG52079", "Full Name": "MAHARAJAN SELVARAJ", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Swapping and fund transfer", "Reports to": "SASIDHARAN V", "Email": "maharajan.s@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG52559", "Full Name": "PREM KUMAR B", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support -Agreement confirmation", "Reports to": "JAYALALITHA S G", "Email": "premkumar.b@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG52608", "Full Name": "BALIJA SAI KUMAR", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "HYD Support Lead", "Reports to": "YUVARAJ V", "Email": "saikumar.b@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG52664", "Full Name": "AJAYKUMAR R", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS General Reports - Marketing reports", "Reports to": "YUVARAJ V", "Email": "ajaykumar@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG51554", "Full Name": "SHIVAKUMAR V", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS-Sales Support -Login counter maintenance", "Reports to": "LOHITH KUMAR V P", "Email": "shivakumar.v@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG52723", "Full Name": "AKSHAYA M", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support -Final Cost Sheet Confirmation", "Reports to": "MAGESH KUMAR K", "Email": "akshaya.m@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG52889", "Full Name": "MATHIAZHAGAN S", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support - Registration Confirmation & CRM File transfer", "Reports to": "MAGESH KUMAR K", "Email": "s.mathiazhagan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG53685", "Full Name": "KRISHNA PRASAD U", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Logins - Database", "Reports to": "SRIDHAR S", "Email": "u.krishnaprasad@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG53877", "Full Name": "SASIKUMAR MUNUSAMY", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Logins Verification", "Reports to": "SRIDHAR S", "Email": "m.sasikumar@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG50536", "Full Name": "LOHITH KUMAR V P", "Designation": "DEPUTY MANAGER", "Department": "MIS", "Sub Department": "Sales Support", "Role": "BLR Support Lead", "Reports to": "BALAJI T", "Email": "lohith@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG54879", "Full Name": "RAJAKUMARAN S G", "Designation": "DEPUTY MANAGER", "Department": "MIS", "Sub Department": "Sales Support - BI", "Role": "MIS General Reports - DataAnalyst", "Reports to": "YUVARAJ V", "Email": "raja.shivaguru@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG55440", "Full Name": "GOKUL V", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support - refund", "Reports to": "JAYALALITHA S G", "Email": "gokul.v@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG55447", "Full Name": "NAVEEN KUMAR R", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Logins - SAP", "Reports to": "SRIDHAR S", "Email": "naveenkumar.r@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG55812", "Full Name": "RISHINDIRAN J", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support - refund", "Reports to": "JAYALALITHA S G", "Email": "rishindiran.j@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS11515", "Full Name": "DHAKSHNAMOORTHY K", "Designation": "ASSISTANT MANAGER", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support - Swapping and fund transfer", "Reports to": "YUVARAJ V", "Email": "dhakshnamoorthy.k@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG56249", "Full Name": "MANOJ SAHADEVAN", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support -Cancellation", "Reports to": "LOHITH KUMAR V P", "Email": "manojsahadevan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG56288", "Full Name": "BAISAL HAG MOHAMEDALI", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Logins - SAP", "Reports to": "SRIDHAR S", "Email": "baisalhag@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG56358", "Full Name": "THAMIZHSELVAN M", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support - Logins - SAP", "Reports to": "SRIDHAR S", "Email": "thamizhselvan.m@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG55841", "Full Name": "MANIKANDAN R", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support -Price sheet maintenace", "Reports to": "SASIDHARAN V", "Email": "rmanikandan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG56579", "Full Name": "MUDOORU RAKESH", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support -Price sheet maintenace", "Reports to": "LOHITH KUMAR V P", "Email": "mudoorurakesh@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG56717", "Full Name": "VENKATESH SILAMBUSELVAN", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support - Logins Verification", "Reports to": "SASIDHARAN V", "Email": "venkatesh.silambuselvan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS12682", "Full Name": "JOHN MARTIN", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support - Logins - SAP", "Reports to": "LOHITH KUMAR V P", "Email": "johnmartin@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS12915", "Full Name": "VANACHANDRAN P", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS-Sales Support -Login counter maintenance", "Reports to": "SRIDHAR S", "Email": "vanachandran@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS12916", "Full Name": "HARI KRISHNAN S", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support - NDC and Key Handover", "Reports to": "JAYALALITHA S G", "Email": "s.harikrishnan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS13051", "Full Name": "RAVI PA", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales & CRM Support", "Role": "MIS - CRM Support -Collection Updation", "Reports to": "SRIDHAR S", "Email": "ravi.pa@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS13232", "Full Name": "PRAKASH MURUGESAN", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Source Verification", "Reports to": "SASIDHARAN V", "Email": "m.prakash@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS13423", "Full Name": "AJITHKUMAR A", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - Sales Support - Logins - Database", "Reports to": "SARAVANAN S", "Email": "a.ajithkumar@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS14678", "Full Name": "POORNA ANANTHAN G G", "Designation": "MANAGER", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS General Reports - CRM Reports", "Reports to": "YUVARAJ V", "Email": "poorna@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS15199", "Full Name": "RANJITH KANNAN V V", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "MIS - CRM Support -Upfront", "Reports to": "JAYALALITHA S G", "Email": "ranjithkannan@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS16009", "Full Name": "DINESH", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Logins - Database", "Reports to": "SRIDHAR S", "Email": "m.dineshkumar@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS15521", "Full Name": "VENKATESH", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "Sales force updation", "Reports to": "SRIDHAR S", "Email": "venkatesh.sankar@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS15525", "Full Name": "ARAVIND", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "Sales force updation", "Reports to": "SRIDHAR S", "Email": "aravindr@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS15533", "Full Name": "KARTHIK", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "Sales force updation", "Reports to": "SRIDHAR S", "Email": "karthickk@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS16319", "Full Name": "SRINIVASAN", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS -Sales Support", "Reports to": "SARAVANAN S", "Email": "srivasan.c@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS15726", "Full Name": "SRIVARSHINI", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support - BI", "Role": "Power Bi developers", "Reports to": "RAJAKUMARAN S G", "Email": "k.srivarshini@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS15984", "Full Name": "SAMRAJ", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support - BI", "Role": "Power Bi developers", "Reports to": "RAJAKUMARAN S G", "Email": "samraj@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS17151", "Full Name": "RAJKUMAR G", "Designation": "EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "MIS - Sales Support - Logins - SAP", "Reports to": "SRIDHAR S", "Email": "grajkumar@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS17130", "Full Name": "PALAPARTHI EMMANUYELU", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "CRM Support", "Role": "MIS - CRM Support", "Reports to": "BALIJA SAI KUMAR", "Email": "emmanuyelu.p@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CTS17581", "Full Name": "KURA SRINATH", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "Sales Support", "Role": "HYD Support Lead", "Reports to": "BALIJA SAI KUMAR", "Email": "srinath.kura@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}, {"Employee ID": "CG58461", "Full Name": "RAMEEZ", "Designation": "SENIOR EXECUTIVE", "Department": "MIS", "Sub Department": "General Reports", "Role": "SWAP", "Reports to": "SASIDHARAN V", "Email": "mohammmedrameez@casagrand.co.in", "Mobile": "", "Location": "", "Photo URL": ""}];
+const TEMPLATE_COLUMNS=["Employee ID", "Full Name", "Designation", "Department", "Sub Department", "Role", "Reports to", "Email", "Mobile", "Location", "Photo URL"];
+let rows=EMBEDDED,nodes=[],byId={},children={},roots=[],expanded=new Set(),selectedId="",profileId="",scale=1,colors={},decompScale=1,classicScale=.82,classicExpanded=new Set(),managerHistory=[];
+let selectedPath=[{label:"MIS Team",type:"Root",filter:{},split:null,value:"MIS Team"}];
+const dimensions=[{key:"subDepartment",label:"Sub Department"},{key:"role",label:"Role"},{key:"managerName",label:"Manager"},{key:"designation",label:"Designation"},{key:"location",label:"Location"},{key:"employee",label:"Employee"}];
+const palette=["#8b3a12","#0b6aa2","#0f766e","#7c3aed","#be123c","#ca8a04","#0369a1","#15803d","#c2410c","#6d28d9"];
+
+function fitDesktopViewport(){
+  if(window.innerWidth > 1150){
+    document.documentElement.style.setProperty("--vh", (window.innerHeight * 0.01) + "px");
+  }
+}
+window.addEventListener("resize", fitDesktopViewport);
+window.addEventListener("load", fitDesktopViewport);
+
+function norm(s){return String(s||"").trim().replace(/\s+/g," ").toUpperCase();}
+function val(r,names){for(const n of names){const k=Object.keys(r).find(x=>norm(x)===norm(n));if(k&&r[k]!=null)return String(r[k]).trim().replace(/\s+/g," ");}return"";}
+function initials(n){return String(n||"").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"NA";}
+function title(s){return String(s||"").toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());}
+function safe(s){return norm(s).replace(/[^A-Z0-9]+/g,"_");}
+function build(data){
+ const nameToId={},list=[];
+ data.forEach((r,i)=>{const name=val(r,["Full Name","Name","Employee Name"]);if(!name)return;const emp=val(r,["Employee ID","Emp ID","ID"])||"EMP"+String(i+1).padStart(3,"0");const n={id:emp,empId:emp,name,key:norm(name),designation:val(r,["Designation","Title"]),department:val(r,["Department","Dept"])||"MIS",subDepartment:val(r,["Sub Department","Sub Dept","SubDepartment"])||"Not Classified",role:val(r,["Role"])||"Not Classified",managerName:val(r,["Reports to","Reports To","Manager","Reporting Manager"]),email:val(r,["Email","Mail"]),mobile:val(r,["Mobile","Phone","Contact"]),location:val(r,["Location"]),virtual:false,managerId:"",directReports:0,teamSize:0};list.push(n);if(!nameToId[n.key])nameToId[n.key]=emp;});
+ [...new Set(list.map(x=>norm(x.managerName)).filter(Boolean))].forEach(m=>{if(!nameToId[m]){const id="VIRTUAL_"+safe(m);nameToId[m]=id;list.push({id,empId:"",name:m,key:m,designation:"Reporting Head",department:"Leadership",subDepartment:"Management",role:"Parent Node",managerName:"",email:"",mobile:"",location:"",virtual:true,managerId:"",directReports:0,teamSize:0});}});
+ list.forEach(n=>{const m=norm(n.managerName);n.managerId=m?nameToId[m]||"":"";});
+ nodes=list;byId=Object.fromEntries(nodes.map(n=>[n.id,n]));children={};nodes.forEach(n=>{if(n.managerId)(children[n.managerId]||=[]).push(n.id);});
+ Object.keys(children).forEach(pid=>children[pid].sort((a,b)=>byId[a].name.localeCompare(byId[b].name)));
+ function team(id,seen=new Set()){if(seen.has(id))return 0;seen.add(id);return(children[id]||[]).reduce((s,c)=>s+1+team(c,seen),0);}
+ nodes.forEach(n=>{n.directReports=(children[n.id]||[]).length;n.teamSize=team(n.id);});
+ roots=nodes.filter(n=>!n.managerId).map(n=>n.id);
+ const subs=[...new Set(nodes.filter(n=>!n.virtual).map(n=>n.subDepartment))].sort();colors={Management:"#334155"};subs.forEach((s,i)=>colors[s]=palette[i%palette.length]);
+ expanded=new Set(roots);classicExpanded=new Set(nodes.filter(n=>n.directReports>0).map(n=>n.id));selectedId=roots[0]||nodes[0]?.id||"";profileId=selectedId;selectedPath=[{label:"MIS Team",type:"Root",filter:{},split:null,value:"MIS Team"}];fillFilters(subs);renderAll(subs);
+}
+function fillFilters(subs){subFilter.innerHTML='<option value="all">All Sub Departments</option>';subs.forEach(s=>subFilter.insertAdjacentHTML("beforeend",`<option value="${s}">${s}</option>`));}
+function renderAll(subs=[...new Set(nodes.filter(n=>!n.virtual).map(n=>n.subDepartment))]){renderKpis(subs);renderOverview();renderTree();renderManager();renderProfile(byId[profileId]||byId[selectedId]);renderDirectory();renderAnalytics();renderDecomp();if(document.getElementById("classicOrg")?.classList.contains("active"))renderClassicOrg();applyFilters();}
+function renderKpis(subs){const total=nodes.filter(n=>!n.virtual).length,leaders=nodes.filter(n=>!n.virtual&&n.directReports>0).length,leaves=nodes.filter(n=>!n.virtual&&n.directReports===0).length,largest=Math.max(0,...nodes.filter(n=>!n.virtual).map(n=>n.teamSize)),y=nodes.find(n=>norm(n.name)==="YUVARAJ V");kpis.innerHTML=`<div class="kpi"><b>${total}</b><span>Total Employees</span></div><div class="kpi"><b>${leaders}</b><span>Reporting Leaders</span></div><div class="kpi"><b>${leaves}</b><span>Subordinates</span></div><div class="kpi"><b>${subs.length}</b><span>Functions</span></div><div class="kpi"><b>${largest}</b><span>Largest Team</span></div><div class="kpi"><b>${y?y.directReports:0}</b><span>Yuvaraj Direct Reports</span></div>`;}
+function countsBy(field,arr=nodes.filter(n=>!n.virtual)){const m={};arr.forEach(n=>m[n[field]||"Not Classified"]=(m[n[field]||"Not Classified"]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]);}
+function barsHTML(arr){const max=Math.max(1,...arr.map(x=>x[1]));return arr.map(([k,v])=>`<div class="barrow"><div>${k}</div><div class="track"><div class="fill" style="width:${Math.round(v/max*100)}%"></div></div><b>${v}</b></div>`).join("");}
+function renderOverview(){overviewBars.innerHTML=barsHTML(countsBy("subDepartment"));topLeaders.innerHTML=nodes.filter(n=>!n.virtual&&n.directReports>0).sort((a,b)=>b.teamSize-a.teamSize).slice(0,8).map(n=>`<div class="leader" onclick="goManager('${n.id}')"><div class="leader-name">${title(n.name)}</div><div class="leader-meta">${n.designation}<br>Direct: ${n.directReports} • Team: ${n.teamSize}</div></div>`).join("");}
+function treeNode(id){const n=byId[id],kids=children[id]||[],open=expanded.has(id);let h=`<div class="tree-node" data-id="${id}"><div class="node-line ${id===selectedId?'active':''}" onclick="selectNode('${id}')"><div class="twisty" onclick="event.stopPropagation();toggleExpand('${id}')">${kids.length?(open?'−':'+'):''}</div><div class="avatar">${initials(n.name)}</div><div class="node-info"><div class="node-name">${title(n.name)}</div><div class="node-role">${n.role}</div></div></div>`;if(kids.length&&open)h+=`<div class="indent">${kids.map(c=>treeNode(c)).join("")}</div>`;return h+"</div>";}
+function renderTree(){treeWrap.innerHTML=roots.map(r=>treeNode(r)).join("");}
+function color(n){return colors[n.subDepartment]||"#8b3a12";}
+
+function managerPath(id){
+  let arr=[],cur=byId[id],guard=0;
+  while(cur && guard++<30){
+    arr.unshift(cur);
+    cur=byId[cur.managerId];
+  }
+  return arr;
+}
+function renderManagerBreadcrumb(){
+  if(!window.managerBreadcrumb || !selectedId) return;
+  const arr=managerPath(selectedId);
+  managerBreadcrumb.innerHTML=arr.map((n,i)=>`<span class="crumb" onclick="goManager('${n.id}')">${title(n.name)}</span>${i<arr.length-1?'<span>›</span>':''}`).join("");
+}
+function renderManager(){const n=byId[selectedId];if(!n)return;renderManagerBreadcrumb();managerCard.style.background=`linear-gradient(135deg,${color(n)},#b85a25)`;managerCard.innerHTML=`<div class="manager-top"><div class="big-avatar">${initials(n.name)}</div><div><div class="manager-name">${title(n.name)}</div><div class="manager-role">${n.designation} • ${n.role}</div></div></div><div class="manager-meta"><span class="tag">${n.subDepartment}</span><span class="tag">Direct Reports: ${n.directReports}</span><span class="tag">Total Team: ${n.teamSize}</span><span class="tag">Reports To: ${title(n.managerName)||'-'}</span></div>`;const kids=children[selectedId]||[];directTitle.innerText=`Direct Reports (${kids.length})`;reportGrid.style.transform="none";reportGrid.innerHTML=kids.map(id=>empCard(byId[id])).join("")||`<div class="small">No direct reports for this employee.</div>`; if(window.reportGrid){setTimeout(()=>{const area=reportGrid.closest(".direct-area"); if(area) area.scrollTop=0;},0);}document.querySelectorAll(".emp-card").forEach(el=>el.onclick=()=>{goManager(el.dataset.id);});const jay=nodes.find(x=>norm(x.name)==="JAYALALITHA S G"),yu=nodes.find(x=>norm(x.name)==="YUVARAJ V");validation.innerHTML=(jay&&yu&&jay.managerId===yu.id)?"Validation: Jayalalitha S G is under Yuvaraj V":"Validation warning: Jayalalitha mapping not found";}
+function empCard(n){
+  return `<div class="emp-card ${n.directReports===0?'no-team':''}" data-id="${n.id}">
+    <div class="emp-top">
+      <div class="avatar" style="background:linear-gradient(135deg,${color(n)},#b85a25)">${initials(n.name)}</div>
+      <div><div class="emp-name">${title(n.name)}</div><div class="emp-desig">${n.designation}</div></div>
+    </div>
+    <div class="emp-tags">
+      <span class="emp-tag">${n.role}</span>
+      <span class="emp-tag">Direct: ${n.directReports}</span>
+      <span class="emp-tag">Team: ${n.teamSize}</span>
+      ${n.directReports>0?'<span class="view-team">View Team</span>':'<span class="emp-tag">No reportees</span>'}
+    </div>
+  </div>`;
+}
+function renderProfile(n){if(!n){profile.innerHTML='<div class="small">Select employee</div>';return;}profile.innerHTML=`<div class="profile-hero"><div class="profile-avatar">${initials(n.name)}</div><h2>${title(n.name)}</h2><div class="muted">${n.designation||'-'}</div></div><div class="info-grid"><div class="info"><small>Employee ID</small><b>${n.empId||'-'}</b></div><div class="info"><small>Reports To</small><b>${title(n.managerName)||'-'}</b></div><div class="info"><small>Sub Department</small><b>${n.subDepartment}</b></div><div class="info"><small>Role</small><b>${n.role}</b></div><div class="info"><small>Direct Reports</small><b>${n.directReports}</b></div><div class="info"><small>Total Team</small><b>${n.teamSize}</b></div></div><div class="path"><b>Contact</b><br>${[n.email,n.mobile,n.location].filter(Boolean).join("<br>")||"-"}</div><div class="path"><b>Reporting Path</b><br>${pathOf(n.id).map(title).join(" → ")}</div>`;}
+function renderDirectory(){directoryGrid.innerHTML=nodes.filter(n=>!n.virtual).map(n=>`<div class="dir-card" data-id="${n.id}" onclick="goManager('${n.id}')"><div class="emp-top"><div class="avatar">${initials(n.name)}</div><div><div class="emp-name">${title(n.name)}</div><div class="emp-desig">${n.designation}</div></div></div><div class="emp-tags"><span class="emp-tag">${n.subDepartment}</span><span class="emp-tag">${n.role}</span></div></div>`).join("");}
+function renderAnalytics(){analyticsBars.innerHTML=barsHTML(countsBy("subDepartment"));roleBars.innerHTML=barsHTML(countsBy("role"));}
+
+/* Power BI-style Dynamic Decomposition Tree Functions */
+function filteredRows(filter){
+  return nodes.filter(n=>{
+    if(n.virtual) return false;
+    return Object.entries(filter||{}).every(([k,v])=>{
+      if(k==="employee") return n.id===v;
+      return String(n[k]||"Not Classified")===String(v);
+    });
+  });
+}
+function childGroups(parentNode, splitKey){
+  const arr=filteredRows(parentNode.filter);
+  if(splitKey==="employee"){
+    return arr.map(n=>({label:n.name,value:n.id,count:1,type:"Employee",filter:{...parentNode.filter,employee:n.id},employeeId:n.id}));
+  }
+  const m={};
+  arr.forEach(n=>{
+    const v=n[splitKey] || "Not Classified";
+    m[v]=(m[v]||0)+1;
+  });
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([label,count])=>({
+    label,value:label,count,type:dimensions.find(d=>d.key===splitKey)?.label||splitKey,filter:{...parentNode.filter,[splitKey]:label}
+  }));
+}
+function getRenderedLevels(){
+  const levels=[];
+  levels.push([selectedPath[0]]);
+  for(let i=0;i<selectedPath.length;i++){
+    const node=selectedPath[i];
+    if(node.split) levels.push(childGroups(node,node.split));
+  }
+  return levels;
+}
+function renderDecomp(){
+  const levels=getRenderedLevels();
+  decompTree.style.transform=`scale(${decompScale})`;
+  decompTree.innerHTML=levels.map((lvl,li)=>`<div class="d-level"><div class="d-level-title">${li===0?'Root':'Level '+li}</div>${lvl.map((n,idx)=>renderDNode(n,li,idx)).join("")}</div>`).join("");
+  renderDecompDetails(selectedPath[selectedPath.length-1]);
+}
+function isPathNode(node,level){
+  if(level===0) return true;
+  const p=selectedPath[level];
+  if(!p) return false;
+  return JSON.stringify(p.filter)===JSON.stringify(node.filter);
+}
+function renderDNode(n,level,idx){
+  const active=isPathNode(n,level)?"active":"";
+  const canSplit=n.type!=="Employee" && filteredRows(n.filter).length>1;
+  return `<div class="d-node ${active}" onclick='selectDNode(${JSON.stringify(n)},${level})'>
+    <div class="d-count">${n.count||filteredRows(n.filter).length}</div>
+    <div class="d-title">${title(n.label)}</div>
+    <div class="d-type">${n.type}</div>
+    <div class="d-actions">
+      ${canSplit?`<span class="plus" onclick="event.stopPropagation();openSplitMenu(event,${level},${idx})">+ Choose next level</span>`:""}
+      ${n.employeeId?`<span class="plus" onclick="event.stopPropagation();showDecompProfile('${n.employeeId}')">Profile</span>`:""}
+    </div>
+  </div>`;
+}
+function selectDNode(n,level){
+  selectedPath=selectedPath.slice(0,level);
+  selectedPath[level]=n;
+  renderDecomp();
+}
+function openSplitMenu(ev,level,idx){
+  const levels=getRenderedLevels();
+  const node=levels[level][idx];
+  const usedKeys=Object.keys(node.filter||{});
+  const opts=dimensions.filter(d=>!usedKeys.includes(d.key) || d.key==="employee");
+  splitMenu.innerHTML=opts.map(d=>`<button onclick="applySplit('${d.key}',${level},${idx})">${d.label}</button>`).join("");
+  splitMenu.style.left=ev.pageX+"px";
+  splitMenu.style.top=ev.pageY+"px";
+  splitMenu.classList.add("show");
+}
+function applySplit(key,level,idx){
+  const levels=getRenderedLevels();
+  const node=levels[level][idx];
+  selectedPath=selectedPath.slice(0,level);
+  selectedPath[level]={...node,split:key};
+  splitMenu.classList.remove("show");
+  renderDecomp();
+}
+document.addEventListener("click",e=>{
+  if(window.splitMenu && !splitMenu.contains(e.target)) splitMenu.classList.remove("show");
+});
+function renderDecompDetails(node=selectedPath[selectedPath.length-1]){
+  const arr=filteredRows(node.filter);
+  const crumb=selectedPath.map(p=>title(p.label)+(p.split?` <span style="color:#fb923c">split by ${dimensions.find(d=>d.key===p.split)?.label}</span>`:"")).join(" → ");
+  decompDetails.innerHTML=`<div class="d-crumb"><b>Current Drill Path</b><br>${crumb}<br><b>${arr.length}</b> employee(s) in current selection.</div>`+
+  arr.slice(0,120).map(n=>`<div class="dir-card" style="margin-bottom:9px" onclick="showDecompProfile('${n.id}')"><div class="emp-top"><div class="avatar">${initials(n.name)}</div><div><div class="emp-name">${title(n.name)}</div><div class="emp-desig">${n.designation}</div></div></div><div class="emp-tags"><span class="emp-tag">${n.subDepartment}</span><span class="emp-tag">${n.role}</span><span class="emp-tag">Mgr: ${title(n.managerName)||"-"}</span></div></div>`).join("");
+}
+function showDecompProfile(id){
+  const n=byId[id];
+  drawer.innerHTML=`<button class="close" onclick="drawer.classList.remove('show')">×</button>
+  <div class="profile-hero"><div class="profile-avatar">${initials(n.name)}</div><h2>${title(n.name)}</h2><div class="muted">${n.designation||'-'}</div></div>
+  <div class="info-grid"><div class="info"><small>Employee ID</small><b>${n.empId||'-'}</b></div><div class="info"><small>Manager</small><b>${title(n.managerName)||'-'}</b></div><div class="info"><small>Sub Department</small><b>${n.subDepartment}</b></div><div class="info"><small>Role</small><b>${n.role}</b></div><div class="info"><small>Direct Reports</small><b>${n.directReports}</b></div><div class="info"><small>Total Team</small><b>${n.teamSize}</b></div></div>
+  <div class="d-crumb"><b>Contact</b><br>${[n.email,n.mobile,n.location].filter(Boolean).join("<br>")||"-"}</div>`;
+  drawer.classList.add("show");
+}
+function resetDecomp(){
+  selectedPath=[{label:"MIS Team",type:"Root",filter:{},split:null,value:"MIS Team"}];
+  renderDecomp();
+}
+function zoomDecomp(d){
+  decompScale=Math.max(.65,Math.min(1.45,decompScale+d));
+  decompTree.style.transform=`scale(${decompScale})`;
+} 
+
+
+function classicLabel(n){
+  const name=title(n.name).replace(/\b(Kumar|Support|Reports)\b/g,m=>m);
+  const role=(n.role||n.designation||"").replace(/^MIS\s*-?\s*/i,"").replace(/General Reports\s*-\s*/i,"").replace(/Support\s*-\s*/i,"Support - ");
+  const hasKids=(children[n.id]||[]).length>0;
+  const isOpen=classicExpanded.has(n.id);
+  const toggle=hasKids?`<button class="org-toggle" title="${isOpen?'Collapse':'Expand'} reportees" onclick="event.stopPropagation();classicToggle('${n.id}')">${isOpen?'−':'+'}</button>`:"";
+  return `<div class="orgbox ${!n.managerId?'root':''} ${n.id===selectedId?'focus':''} ${hasKids&&!isOpen?'collapsed':''}" onclick="classicFocus('${n.id}')">${toggle}<div class="oname">${name}</div><div class="orole">${role||n.designation||'-'}</div>${n.directReports?`<div class="ocount">${n.directReports} DR • ${n.teamSize} Team</div>`:""}</div>`;
+}
+function classicNode(id,depth=0){
+  const n=byId[id]; if(!n) return "";
+  let kids=(children[id]||[]).slice().sort((a,b)=>{
+    const A=byId[a],B=byId[b];
+    return (B.teamSize-A.teamSize)||(B.directReports-A.directReports)||A.name.localeCompare(B.name);
+  });
+  const box=classicLabel(n);
+  if(!kids.length || !classicExpanded.has(id)) return `<li>${box}</li>`;
+  return `<li>${box}<ul>${kids.map(k=>classicNode(k,depth+1)).join("")}</ul></li>`;
+}
+function renderClassicOrg(){
+  if(!window.classicOrgTree) return;
+  const rootIds=roots.slice().sort((a,b)=>byId[b].teamSize-byId[a].teamSize);
+  classicOrgTree.innerHTML=`<ul>${rootIds.map(r=>classicNode(r)).join("")}</ul>`;
+  classicOrgTree.style.transform=`scale(${classicScale})`;
+  setTimeout(()=>{ 
+    if(window.classicWrap && classicWrap.scrollLeft===0){ 
+      classicWrap.scrollLeft=Math.max(0,(classicOrgTree.getBoundingClientRect().width-classicWrap.clientWidth)/2); 
+    }
+    const focus=classicOrgTree.querySelector('.orgbox.focus');
+    if(focus) focus.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});
+  },50);
+}
+function classicToggle(id){
+  if(classicExpanded.has(id)) classicExpanded.delete(id); else classicExpanded.add(id);
+  renderClassicOrg();
+}
+function isMobileView(){return window.matchMedia('(max-width:768px)').matches;}
+function showMobileProfile(n){
+  if(!n || !window.drawer || !isMobileView()) return;
+  drawer.innerHTML=`<button class="close" onclick="drawer.classList.remove('show')">Close</button><div class="profile-hero"><div class="profile-avatar">${initials(n.name)}</div><h2>${title(n.name)}</h2><div class="muted">${n.designation||'-'}</div></div><div class="info-grid"><div class="info"><small>Employee ID</small><b>${n.empId||'-'}</b></div><div class="info"><small>Reports To</small><b>${title(n.managerName)||'-'}</b></div><div class="info"><small>Direct Reports</small><b>${n.directReports}</b></div><div class="info"><small>Total Team</small><b>${n.teamSize}</b></div></div><div class="path"><b>Role</b><br>${n.role||'-'}</div><div class="path"><b>Reporting Path</b><br>${pathOf(n.id).map(title).join(' → ')}</div>`;
+  drawer.classList.add('show');
+}
+function classicFocus(id){
+  selectedId=id; profileId=id;
+  renderProfile(byId[id]); renderTree(); renderManager(); renderClassicOrg();
+  showMobileProfile(byId[id]);
+}
+function classicExpandAll(){
+  classicExpanded=new Set(nodes.filter(n=>n.directReports>0).map(n=>n.id));
+  renderClassicOrg();
+}
+function classicCollapseAll(){
+  classicExpanded=new Set(roots);
+  renderClassicOrg();
+}
+function classicZoom(d){
+  classicScale=Math.max(.45,Math.min(1.3,classicScale+d));
+  renderClassicOrg();
+}
+function classicFit(){
+  if(!window.classicWrap || !window.classicOrgTree) return;
+  classicScale=1;
+  classicOrgTree.style.transform='scale(1)';
+  const w=classicOrgTree.scrollWidth||classicOrgTree.getBoundingClientRect().width;
+  const available=classicWrap.clientWidth-40;
+  classicScale=Math.max(.42,Math.min(1,available/w));
+  renderClassicOrg();
+}
+
+function pathOf(id){let arr=[],cur=byId[id],guard=0;while(cur&&guard++<20){arr.unshift(cur.name);cur=byId[cur.managerId];}return arr;}
+function showPage(id,el){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));el.classList.add("active");if(window.drawer)drawer.classList.remove('show');if(id==="classicOrg"){setTimeout(()=>{renderClassicOrg();classicFit();},30);}}
+function goManager(id){
+  selectedId=id;profileId=id;
+  if(window.classicOrg?.classList.contains('active')){classicExpanded.add(id); let p=byId[id]?.managerId; while(p){classicExpanded.add(p); p=byId[p]?.managerId;} renderClassicOrg();}
+  let cur=byId[id];
+  while(cur && cur.managerId){expanded.add(cur.managerId);cur=byId[cur.managerId];}
+  if(children[id] && children[id].length) expanded.add(id);
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  orgpage.classList.add("active");
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".tab")[1].classList.add("active");
+  renderAll();
+}
+function selectNode(id){
+  selectedId=id;profileId=id;
+  if(children[id] && children[id].length) expanded.add(id);
+  renderAll();
+}
+function toggleExpand(id){expanded.has(id)?expanded.delete(id):expanded.add(id);renderTree();applyFilters();}
+function expandAll(){expanded=new Set(nodes.map(n=>n.id));renderTree();applyFilters();}
+function compact(){expanded=new Set(roots);if(selectedId)expanded.add(selectedId);renderTree();}
+function zoom(d){scale=Math.max(.65,Math.min(1.45,scale+d)); if(window.reportGrid){reportGrid.style.transform="none";} if(window.zoomLabel){zoomLabel.innerText="Fit Mode";}}
+function applyFilters(){const q=norm(search.value),sf=subFilter.value;document.querySelectorAll(".node-line,.dir-card").forEach(el=>{const n=byId[el.closest('[data-id]')?.dataset.id];if(!n)return;const txt=norm([n.name,n.role,n.designation,n.managerName,n.email,n.subDepartment].join(" "));el.classList.toggle("dim",!((!q||txt.includes(q))&&(sf==="all"||n.subDepartment===sf||n.virtual)));});}
+function resetFilters(){search.value="";subFilter.value="all";applyFilters();}
+function toggleDark(){document.body.classList.toggle("dark")}
+excelFile.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const data=await f.arrayBuffer();const wb=XLSX.read(data);const ws=wb.Sheets[wb.SheetNames[0]];rows=XLSX.utils.sheet_to_json(ws,{defval:""});scale=1;decompScale=1;selectedPath=[{label:"MIS Team",type:"Root",filter:{},split:null,value:"MIS Team"}];build(rows);});
+search.addEventListener("input",applyFilters);subFilter.addEventListener("change",applyFilters);
+function downloadTemplate(){const row=Object.fromEntries(TEMPLATE_COLUMNS.map(c=>[c,""]));row["Employee ID"]="EMP001";row["Full Name"]="Your Name";row["Designation"]="Team Head";row["Department"]="MIS";row["Sub Department"]="General Reports";row["Role"]="MIS Head";row["Reports to"]="";const ws=XLSX.utils.json_to_sheet([row],{header:TEMPLATE_COLUMNS});const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Team");XLSX.writeFile(wb,"MIS_Organogram_Template.xlsx");}
+
+// V6 mobile interactions: ctrl-wheel zoom for classic chart + responsive refit
+window.addEventListener('load',()=>{
+  if(window.classicWrap){
+    classicWrap.addEventListener('wheel',(e)=>{
+      if(e.ctrlKey){e.preventDefault();classicZoom(e.deltaY>0?-.06:.06);}
+    },{passive:false});
+  }
+});
+window.addEventListener('orientationchange',()=>setTimeout(()=>{if(window.classicOrg?.classList.contains('active')) classicFit();},350));
+window.addEventListener('resize',()=>{if(window.classicOrg?.classList.contains('active') && window.innerWidth<=768) setTimeout(classicFit,120);});
+
+build(rows);
+</script>
+</body>
+</html>
